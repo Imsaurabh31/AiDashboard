@@ -1,0 +1,366 @@
+.charts-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.main-chart {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.side-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.chart-container {
+  background: var(--card-light);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-light);
+  border: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark .chart-container {
+  background: var(--card-dark);
+  box-shadow: var(--shadow-dark);
+  border-color: var(--border-dark);
+}
+
+.chart-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px -5px rgba(0, 0, 0, 0.15);
+}
+
+body.dark .chart-container:hover {
+  box-shadow: 0 8px 30px -5px rgba(0, 0, 0, 0.4);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.chart-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin: 0;
+}
+
+body.dark .chart-title {
+  color: var(--text-dark);
+}
+
+.chart-controls {
+  display: flex;
+  gap: 0.5rem;
+  background: var(--bg-light);
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+
+body.dark .chart-controls {
+  background: var(--bg-dark);
+}
+
+.chart-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--text-light);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+body.dark .chart-btn {
+  color: var(--text-dark);
+}
+
+.chart-btn:hover {
+  background: var(--card-light);
+}
+
+body.dark .chart-btn:hover {
+  background: var(--card-dark);
+}
+
+.chart-btn.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+.chart-icon {
+  font-size: 1rem;
+}
+
+.chart-content {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Traffic Stats */
+.traffic-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.traffic-item {
+  padding: 1rem;
+  background: var(--bg-light);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+body.dark .traffic-item {
+  background: var(--bg-dark);
+}
+
+.traffic-item:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.traffic-date {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+body.dark .traffic-date {
+  color: var(--text-dark);
+}
+
+.traffic-metrics {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+body.dark .metric-label {
+  color: #94a3b8;
+}
+
+.metric-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+body.dark .metric-value {
+  color: var(--text-dark);
+}
+
+.traffic-bar {
+  height: 4px;
+  background: var(--border-light);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+body.dark .traffic-bar {
+  background: var(--border-dark);
+}
+
+.traffic-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+  transition: width 0.8s ease;
+  animation: growWidth 1s ease-out;
+}
+
+/* Products List */
+.products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg-light);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+body.dark .product-item {
+  background: var(--bg-dark);
+}
+
+.product-item:hover {
+  background: rgba(59, 130, 246, 0.05);
+  transform: translateX(5px);
+}
+
+.product-rank {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+}
+
+body.dark .product-name {
+  color: var(--text-dark);
+}
+
+.product-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+}
+
+.product-sales {
+  color: #64748b;
+}
+
+body.dark .product-sales {
+  color: #94a3b8;
+}
+
+.product-growth {
+  font-weight: 600;
+}
+
+.product-growth.positive {
+  color: var(--secondary-color);
+}
+
+.product-growth.negative {
+  color: var(--danger-color);
+}
+
+.product-revenue {
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+body.dark .product-revenue {
+  color: var(--text-dark);
+}
+
+/* Loading State */
+.chart-container.loading {
+  min-height: 300px;
+}
+
+.loading-shimmer {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0) 0%, 
+    rgba(255, 255, 255, 0.2) 50%, 
+    rgba(255, 255, 255, 0) 100%);
+  animation: shimmer 1.5s infinite;
+}
+
+body.dark .loading-shimmer {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0) 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    rgba(255, 255, 255, 0) 100%);
+}
+
+/* Animations */
+@keyframes growWidth {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .side-charts {
+    grid-template-columns: 1fr 1fr;
+    display: grid;
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .chart-controls {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .side-charts {
+    grid-template-columns: 1fr;
+  }
+  
+  .traffic-metrics {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .product-item {
+    flex-direction: column;
+    text-align: center;
+  }
+}
